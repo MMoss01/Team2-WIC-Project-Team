@@ -25,7 +25,6 @@ export type Shape =
 
 export interface Region {
   id: RegionId;
-  code: string;
   name: string;
   group: 'Cortex' | 'Limbic' | 'Deep' | 'Brainstem' | 'Other';
   deep: boolean;
@@ -38,7 +37,6 @@ export interface Region {
 export const REGIONS: Region[] = [
   {
     id: 'cerebellum',
-    code: 'CBL',
     name: 'Cerebellum',
     group: 'Other',
     deep: false,
@@ -48,7 +46,6 @@ export const REGIONS: Region[] = [
   },
   {
     id: 'pons',
-    code: 'PONS',
     name: 'Pons',
     group: 'Brainstem',
     deep: false,
@@ -58,7 +55,6 @@ export const REGIONS: Region[] = [
   },
   {
     id: 'medulla',
-    code: 'MED',
     name: 'Medulla oblongata',
     group: 'Brainstem',
     deep: false,
@@ -68,7 +64,6 @@ export const REGIONS: Region[] = [
   },
   {
     id: 'frontal',
-    code: 'FRO',
     name: 'Frontal lobe',
     group: 'Cortex',
     deep: false,
@@ -81,7 +76,6 @@ export const REGIONS: Region[] = [
   },
   {
     id: 'motor',
-    code: 'M1',
     name: 'Primary motor cortex',
     group: 'Cortex',
     deep: false,
@@ -91,7 +85,6 @@ export const REGIONS: Region[] = [
   },
   {
     id: 'parietal',
-    code: 'PAR',
     name: 'Parietal lobe',
     group: 'Cortex',
     deep: false,
@@ -101,7 +94,6 @@ export const REGIONS: Region[] = [
   },
   {
     id: 'occipital',
-    code: 'OCC',
     name: 'Occipital lobe',
     group: 'Cortex',
     deep: false,
@@ -111,7 +103,6 @@ export const REGIONS: Region[] = [
   },
   {
     id: 'temporal',
-    code: 'TMP',
     name: 'Temporal lobe',
     group: 'Cortex',
     deep: false,
@@ -124,7 +115,6 @@ export const REGIONS: Region[] = [
   },
   {
     id: 'olfactory',
-    code: 'OLF',
     name: 'Olfactory bulb',
     group: 'Other',
     deep: false,
@@ -134,7 +124,6 @@ export const REGIONS: Region[] = [
   },
   {
     id: 'striatum',
-    code: 'STR',
     name: 'Striatum',
     group: 'Deep',
     deep: true,
@@ -144,7 +133,6 @@ export const REGIONS: Region[] = [
   },
   {
     id: 'thalamus',
-    code: 'THA',
     name: 'Thalamus',
     group: 'Deep',
     deep: true,
@@ -154,7 +142,6 @@ export const REGIONS: Region[] = [
   },
   {
     id: 'hippocampus',
-    code: 'HIP',
     name: 'Hippocampus',
     group: 'Limbic',
     deep: true,
@@ -164,7 +151,6 @@ export const REGIONS: Region[] = [
   },
   {
     id: 'amygdala',
-    code: 'AMY',
     name: 'Amygdala',
     group: 'Limbic',
     deep: true,
@@ -174,7 +160,6 @@ export const REGIONS: Region[] = [
   },
   {
     id: 'entorhinal',
-    code: 'ERC',
     name: 'Entorhinal cortex',
     group: 'Limbic',
     deep: true,
@@ -184,7 +169,6 @@ export const REGIONS: Region[] = [
   },
   {
     id: 'nigra',
-    code: 'SN',
     name: 'Substantia nigra',
     group: 'Brainstem',
     deep: true,

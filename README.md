@@ -2,7 +2,7 @@
 
 **WIC Team 2.** An interactive atlas of how neurodegenerative diseases move through the brain, built as a step toward a machine learning project on brain imaging.
 
-Pick a disease and scrub through its stages: the regions it reaches light up like a PET heat map, on either a rotatable 3D brain or a 2D scan view. Click any region to see what it does and when each disease reaches it.
+Pick a disease and scrub through its stages: the regions it reaches warm from peach to rose, on either a rotatable 3D brain or a 2D scan view. Click any region to see what it does and when each disease reaches it.
 
 > Educational project. Not medical advice and not a diagnostic tool.
 
@@ -66,18 +66,18 @@ Each mesh is named `<RegionId>_<lh|rh|mid>`, matching `src/data/regions.ts`. The
 
 ```
 src/
-├── App.tsx                  # routes, boot sequence, background
-├── index.css                # theme: colors, fonts, scanline and grain effects
+├── App.tsx                  # routes and page shell
+├── index.css                # theme: colors, fonts, grain
 ├── data/
 │   ├── regions.ts           # region names, functions, and SVG shapes
-│   └── diseases.ts          # staging sequences and heat colormap
+│   └── diseases.ts          # staging sequences and color ramp
 ├── components/
 │   ├── Brain3D.tsx          # rotatable 3D brain (react-three-fiber)
 │   ├── ScanViewport.tsx     # 2D scan view
-│   ├── Controls.tsx         # disease picker, stage slider, legend
+│   ├── Controls.tsx         # disease picker, stage timeline, legend
 │   ├── Panels.tsx           # region and disease info panels
 │   ├── Navbar.tsx
-│   └── Hud.tsx              # shared HUD pieces: panels, headings, grid, boot
+│   └── Page.tsx             # shared pieces: backdrop, headings, region callout
 └── pages/
     ├── AtlasPage.tsx
     └── OtherPages.tsx       # methods, plus classifier and connectome placeholders

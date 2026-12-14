@@ -1,6 +1,5 @@
-import { motion } from 'motion/react';
-import { BookOpen, Cpu, Network, type LucideIcon } from 'lucide-react';
-import { SectionHeading, SciFiPanel, Tag } from '../components/Hud';
+import type { ReactNode } from 'react';
+import { PageHeading } from '../components/Page';
 
 const SOURCES = [
   'Braak H, Braak E. Neuropathological stageing of Alzheimer-related changes. Acta Neuropathologica. 1991;82:239–259.',
@@ -16,115 +15,93 @@ const MODEL_SOURCES = [
   'Winkler AM. Importing FreeSurfer cortical meshes into Blender. brainder.org, 2012. (mesh conversion approach)',
 ];
 
-export function MethodsPage() {
+function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="max-w-4xl">
-      <SectionHeading icon={BookOpen} sub="HOW THE ATLAS WORKS, AND WHERE IT SIMPLIFIES">
-        Methods
-      </SectionHeading>
-      <div className="space-y-6">
-        <SciFiPanel className="p-6">
-          <Tag>What you're looking at</Tag>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300">
-            The 3D model is a real average brain: FreeSurfer's fsaverage template, the standard reference brain built by averaging
-            many people's MRI scans. Its cortex is split into lobes using the Desikan-Killiany atlas, and deep structures come from
-            FreeSurfer's subcortical segmentation, so they sit in their true positions. Two exceptions: the substantia nigra and
-            olfactory bulb aren't in these atlases, so they're shown as small markers at approximate positions, and the brainstem
-            is split into midbrain, pons and medulla by height.
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300">
-            The 2D scan is a hand-drawn schematic of the left hemisphere, styled like an MRI. There, deep structures are drawn
-            dashed and projected onto the surface so they stay clickable; they are not in their true positions.
-          </p>
-        </SciFiPanel>
-        <SciFiPanel className="p-6">
-          <Tag>How the overlay is built</Tag>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300">
-            Each disease follows a published staging scheme, read from postmortem tissue studies. A region lights up at the stage where
-            the scheme first describes pathology there. Its color shifts from red toward yellow the longer it has been involved, like a
-            PET heat map. Colors show order of spread, not measured severity, and real patients vary.
-          </p>
-        </SciFiPanel>
-        <SciFiPanel className="p-6">
-          <Tag>Staging sources</Tag>
-          <ul className="mt-3 space-y-2">
-            {SOURCES.map((s) => (
-              <li key={s} className="flex gap-2 font-mono text-xs leading-relaxed text-soft">
-                <span className="text-cyber">&gt;</span>
-                {s}
-              </li>
-            ))}
-          </ul>
-        </SciFiPanel>
-        <SciFiPanel className="p-6">
-          <Tag>3D model data</Tag>
-          <ul className="mt-3 space-y-2">
-            {MODEL_SOURCES.map((s) => (
-              <li key={s} className="flex gap-2 font-mono text-xs leading-relaxed text-soft">
-                <span className="text-cyber">&gt;</span>
-                {s}
-              </li>
-            ))}
-          </ul>
-        </SciFiPanel>
-        <p className="font-mono text-xs text-cyber/50">// Educational project. Not medical advice and not a diagnostic tool.</p>
-      </div>
-    </motion.div>
+    <section className="grid gap-x-12 gap-y-3 border-t border-tide/25 py-8 md:grid-cols-[14rem_minmax(0,1fr)]">
+      <h2 className="font-display text-3xl leading-tight">{title}</h2>
+      <div className="max-w-prose space-y-4">{children}</div>
+    </section>
   );
 }
 
-function OfflineModule({ icon, title, sub, plan }: { icon: LucideIcon; title: string; sub: string; plan: string[] }) {
+function Sources({ items }: { items: string[] }) {
   return (
-    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="max-w-3xl">
-      <SectionHeading icon={icon} sub={sub}>
-        {title}
-      </SectionHeading>
-      <SciFiPanel className="p-6">
-        <div className="mb-4 flex items-center gap-2 font-mono text-xs tracking-widest text-amber-300">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-300" />
-          MODULE OFFLINE // IN DEVELOPMENT
-        </div>
-        <Tag>Planned build</Tag>
-        <ul className="mt-3 space-y-2">
+    <ul className="space-y-4">
+      {items.map((s) => (
+        <li key={s}>{s}</li>
+      ))}
+    </ul>
+  );
+}
+
+export function MethodsPage() {
+  return (
+    <div className="max-w-5xl">
+      <PageHeading sub="Where the model comes from, and what it simplifies.">How the atlas works</PageHeading>
+      <Section title="3D brain">
+        <p>
+          This is an average brain, built from many people's MRI scans (FreeSurfer's fsaverage template). Most regions sit in their true
+          positions.
+        </p>
+        <p>
+          The substantia nigra and olfactory bulb are markers in approximate positions. The brainstem is divided into midbrain, pons and
+          medulla by height.
+        </p>
+      </Section>
+      <Section title="2D brain">
+        <p>This is a hand-drawn side view. Deep regions are dashed and moved to the surface so you can select them.</p>
+      </Section>
+      <Section title="Color and stages">
+        <p>
+          Each condition follows a published staging scheme based on postmortem studies. A region gains color at the stage where the scheme
+          first describes it, then deepens from peach to rose the longer it is involved.
+        </p>
+        <p>Color shows the order of spread, not severity. Real patients vary.</p>
+      </Section>
+      <Section title="Staging sources">
+        <Sources items={SOURCES} />
+      </Section>
+      <Section title="Model sources">
+        <Sources items={MODEL_SOURCES} />
+      </Section>
+    </div>
+  );
+}
+
+function PlannedPage({ title, sub, plan }: { title: string; sub: string; plan: string[] }) {
+  return (
+    <div className="max-w-3xl">
+      <PageHeading sub={sub}>{title}</PageHeading>
+      <section className="glass rounded-3xl p-6 sm:p-8">
+        <h2 className="font-display text-3xl leading-tight">We're still building this</h2>
+        <ol className="mt-4 list-decimal space-y-3 pl-7 text-xl marker:text-tide">
           {plan.map((p) => (
-            <li key={p} className="flex gap-2 font-mono text-sm text-soft">
-              <span className="text-cyber">&gt;</span>
+            <li key={p} className="pl-2">
               {p}
             </li>
           ))}
-        </ul>
-      </SciFiPanel>
-    </motion.div>
+        </ol>
+      </section>
+    </div>
   );
 }
 
 export function ClassifierPage() {
   return (
-    <OfflineModule
-      icon={Cpu}
+    <PlannedPage
       title="MRI classifier"
-      sub="ALZHEIMER'S VS. CONTROL FROM STRUCTURAL MRI"
-      plan={[
-        'Preprocess T1 scans: skull-strip, register to a template, normalize',
-        'Baseline on regional volumes, then a 3D CNN, split by subject',
-        'Grad-CAM heatmaps overlaid on the atlas regions',
-        'Tracked, versioned training and a FastAPI inference endpoint',
-      ]}
+      sub="A model that learns to tell Alzheimer's from healthy brains using MRI scans."
+      plan={['Prepare and align the MRI scans', 'Train and compare models', "Show which regions shaped each result, on the atlas"]}
     />
   );
 }
 
 export function ConnectomePage() {
   return (
-    <OfflineModule
-      icon={Network}
+    <PlannedPage
       title="Connectome"
-      sub="CELL-TYPE PREDICTION ON A WIRING DIAGRAM"
-      plan={[
-        'Pull a FlyWire subgraph of a few thousand neurons',
-        'Baseline on connectivity features, then a graph neural network',
-        'Interactive network view with learned embeddings',
-      ]}
+      sub="A model that identifies types of brain cells from how they connect, using a fruit fly's wiring map."
+      plan={['Select a few thousand neurons from FlyWire', 'Train a model on their connections', 'Explore the network in an interactive view']}
     />
   );
 }
