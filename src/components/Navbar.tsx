@@ -4,9 +4,8 @@ import { Github, Menu, X } from 'lucide-react';
 
 const LINKS = [
   { name: 'Atlas', path: '/' },
-  { name: 'MRI classifier', path: '/classifier' },
-  { name: 'Connectome', path: '/connectome' },
   { name: 'Methods', path: '/methods' },
+  { name: "What's next", path: '/roadmap' },
 ];
 
 const REPO = 'https://github.com/MMoss01/Team2-WIC-Project-Team';

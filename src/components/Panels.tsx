@@ -1,7 +1,24 @@
-import { REGION_BY_ID, type RegionId } from '../data/regions';
+import { ChevronDown } from 'lucide-react';
+import { REGIONS, REGION_BY_ID, type Region, type RegionId } from '../data/regions';
 import { DISEASES, onsetStage, stageName, type Disease, type DiseaseId } from '../data/diseases';
 
-export function RegionPanel({ regionId, activeDisease }: { regionId: RegionId; activeDisease: DiseaseId | null }) {
+const GROUPS: { group: Region['group']; label: string }[] = [
+  { group: 'Cortex', label: 'Outer brain' },
+  { group: 'Limbic', label: 'Memory and emotion' },
+  { group: 'Deep', label: 'Deep inside' },
+  { group: 'Brainstem', label: 'Brainstem' },
+  { group: 'Other', label: 'Other' },
+];
+
+export function RegionPanel({
+  regionId,
+  activeDisease,
+  onSelect,
+}: {
+  regionId: RegionId;
+  activeDisease: DiseaseId | null;
+  onSelect: (id: RegionId) => void;
+}) {
   const r = REGION_BY_ID[regionId];
   return (
     <section className="glass rounded-3xl p-6">
@@ -25,6 +42,31 @@ export function RegionPanel({ regionId, activeDisease }: { regionId: RegionId; a
           );
         })}
       </dl>
+
+      {/* Reaches every region from the keyboard or a touch screen. The 3D meshes can't take focus. */}
+      <label className="mt-5 flex flex-col gap-2 border-t border-tide/25 pt-4">
+        <span className="font-semibold">Look at another region</span>
+        <span className="relative">
+          <select
+            value={regionId}
+            onChange={(e) => onSelect(e.target.value as RegionId)}
+            className="glass glass-inner min-h-11 w-full appearance-none rounded-full px-5 pr-11 text-lg"
+          >
+            {GROUPS.map(({ group, label }) => (
+              <optgroup key={group} label={label}>
+                {REGIONS.filter((r) => r.group === group)
+                  .sort((a, b) => a.name.localeCompare(b.name))
+                  .map((r) => (
+                    <option key={r.id} value={r.id}>
+                      {r.name}
+                    </option>
+                  ))}
+              </optgroup>
+            ))}
+          </select>
+          <ChevronDown className="pointer-events-none absolute top-1/2 right-4 h-5 w-5 -translate-y-1/2" aria-hidden="true" />
+        </span>
+      </label>
     </section>
   );
 }

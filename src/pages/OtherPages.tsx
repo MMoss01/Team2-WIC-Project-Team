@@ -68,40 +68,40 @@ export function MethodsPage() {
   );
 }
 
-function PlannedPage({ title, sub, plan }: { title: string; sub: string; plan: string[] }) {
+const PLANNED: { title: string; sub: string; plan: string[] }[] = [
+  {
+    title: 'MRI classifier',
+    sub: "A model that learns to tell Alzheimer's from healthy brains using MRI scans.",
+    plan: ['Prepare and align the MRI scans', 'Train and compare models', 'Show which regions shaped each result, on the atlas'],
+  },
+  {
+    title: 'Connectome',
+    sub: "A model that identifies types of brain cells from how they connect, using a fruit fly's wiring map.",
+    plan: ['Select a few thousand neurons from FlyWire', 'Train a model on their connections', 'Explore the network in an interactive view'],
+  },
+];
+
+/** Both planned modules on one page, so unbuilt work doesn't take up the navbar. */
+export function RoadmapPage() {
   return (
     <div className="max-w-3xl">
-      <PageHeading sub={sub}>{title}</PageHeading>
-      <section className="glass rounded-3xl p-6 sm:p-8">
-        <h2 className="font-display text-3xl leading-tight">We're still building this</h2>
-        <ol className="mt-4 list-decimal space-y-3 pl-7 text-xl marker:text-tide">
-          {plan.map((p) => (
-            <li key={p} className="pl-2">
-              {p}
-            </li>
-          ))}
-        </ol>
-      </section>
+      <PageHeading sub="The atlas is the first part. Here's what we're building next.">What's next</PageHeading>
+      <div className="space-y-6">
+        {PLANNED.map(({ title, sub, plan }) => (
+          <section key={title} className="glass rounded-3xl p-6 sm:p-8">
+            <p className="text-base font-medium text-ink-soft">Still in progress</p>
+            <h2 className="mt-1 font-display text-3xl leading-tight">{title}</h2>
+            <p className="mt-2">{sub}</p>
+            <ol className="mt-4 list-decimal space-y-3 pl-7 text-xl marker:text-tide">
+              {plan.map((p) => (
+                <li key={p} className="pl-2">
+                  {p}
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+      </div>
     </div>
-  );
-}
-
-export function ClassifierPage() {
-  return (
-    <PlannedPage
-      title="MRI classifier"
-      sub="A model that learns to tell Alzheimer's from healthy brains using MRI scans."
-      plan={['Prepare and align the MRI scans', 'Train and compare models', "Show which regions shaped each result, on the atlas"]}
-    />
-  );
-}
-
-export function ConnectomePage() {
-  return (
-    <PlannedPage
-      title="Connectome"
-      sub="A model that identifies types of brain cells from how they connect, using a fruit fly's wiring map."
-      plan={['Select a few thousand neurons from FlyWire', 'Train a model on their connections', 'Explore the network in an interactive view']}
-    />
   );
 }

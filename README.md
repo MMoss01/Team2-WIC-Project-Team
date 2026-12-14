@@ -6,6 +6,8 @@ Pick a disease and scrub through its stages: the regions it reaches warm from pe
 
 > Educational project. Not medical advice and not a diagnostic tool.
 
+Every view has its own link: the condition, stage, selected region and 2D/3D choice live in the URL (for example `#/?d=pd&s=2&r=nigra&v=2d`), so you can share exactly what you're looking at.
+
 ## What it covers
 
 | Disease | Protein | Staging scheme the atlas follows |
@@ -23,7 +25,7 @@ Full citations and the atlas's simplifications are on the in-app **Methods** pag
 2. **MRI classifier** (planned): a model trained on structural MRI to tell Alzheimer's from healthy controls, with Grad-CAM heatmaps mapped back onto atlas regions. Wrapped in an MLOps pipeline: versioned data, tracked experiments, CI, and a FastAPI inference endpoint.
 3. **Connectome** (planned): cell-type prediction on FlyWire wiring data with a graph neural network.
 
-The navbar already has placeholder pages for the planned modules.
+The site's **What's next** page (`#/roadmap`) describes the planned modules.
 
 ## Getting started
 
@@ -80,7 +82,7 @@ src/
 │   └── Page.tsx             # shared pieces: backdrop, headings, region callout
 └── pages/
     ├── AtlasPage.tsx
-    └── OtherPages.tsx       # methods, plus classifier and connectome placeholders
+    └── OtherPages.tsx       # methods and roadmap pages
 public/models/brain.glb      # generated 3D brain
 scripts/build_brain_mesh.py  # builds brain.glb from FreeSurfer data
 ```
