@@ -1,56 +1,39 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { AnimatePresence } from 'motion/react';
-import { BootSequence, GridBackground } from './components/Hud';
+import { Backdrop } from './components/Page';
 import { Navbar } from './components/Navbar';
 import { AtlasPage } from './pages/AtlasPage';
 import { ClassifierPage, ConnectomePage, MethodsPage } from './pages/OtherPages';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo({ top: 0, behavior: 'smooth' }), [pathname]);
+  // Braces matter: newer browsers return a promise from scrollTo, which React would treat as a cleanup.
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [pathname]);
   return null;
 }
 
-const BOOT_KEY = 'neuroatlas-booted';
-
-function readBooted(): boolean {
-  try {
-    return sessionStorage.getItem(BOOT_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
 export default function App() {
-  const [booting, setBooting] = useState(() => !readBooted());
-  const finishBoot = useCallback(() => {
-    try {
-      sessionStorage.setItem(BOOT_KEY, '1');
-    } catch {
-      /* storage unavailable; boot just replays next time */
-    }
-    setBooting(false);
-  }, []);
-
   return (
     <HashRouter>
       <ScrollToTop />
-      <AnimatePresence>{booting && <BootSequence key="boot" onComplete={finishBoot} />}</AnimatePresence>
-      <GridBackground />
-      <Navbar />
-      <main className="mx-auto max-w-7xl px-4 pt-24 pb-16 sm:px-6">
-        <Routes>
-          <Route path="/" element={<AtlasPage />} />
-          <Route path="/classifier" element={<ClassifierPage />} />
-          <Route path="/connectome" element={<ConnectomePage />} />
-          <Route path="/methods" element={<MethodsPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </main>
-      <footer className="border-t border-cyber/20 py-6 text-center font-mono text-[10px] tracking-widest text-cyber/40">
-        WIC TEAM 2 // NEURO.ATLAS // EDUCATIONAL USE ONLY, NOT MEDICAL ADVICE
-      </footer>
+      <Backdrop />
+      <div className="flex min-h-dvh flex-col">
+        <Navbar />
+        <main className="mx-auto w-full max-w-7xl flex-1 px-5 pt-8 pb-20 sm:px-8">
+          <Routes>
+            <Route path="/" element={<AtlasPage />} />
+            <Route path="/classifier" element={<ClassifierPage />} />
+            <Route path="/connectome" element={<ConnectomePage />} />
+            <Route path="/methods" element={<MethodsPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </main>
+        <footer className="mx-auto w-full max-w-7xl px-5 py-8 text-base sm:px-8">
+          Made by WIC Team 2 for learning. This is not medical advice.
+        </footer>
+      </div>
     </HashRouter>
   );
 }
