@@ -3,7 +3,7 @@ import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-d
 import { Backdrop } from './components/Page';
 import { Navbar } from './components/Navbar';
 import { AtlasPage } from './pages/AtlasPage';
-import { ClassifierPage, ConnectomePage, MethodsPage } from './pages/OtherPages';
+import { MethodsPage, RoadmapPage } from './pages/OtherPages';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -24,9 +24,11 @@ export default function App() {
         <main className="mx-auto w-full max-w-7xl flex-1 px-5 pt-8 pb-20 sm:px-8">
           <Routes>
             <Route path="/" element={<AtlasPage />} />
-            <Route path="/classifier" element={<ClassifierPage />} />
-            <Route path="/connectome" element={<ConnectomePage />} />
             <Route path="/methods" element={<MethodsPage />} />
+            <Route path="/roadmap" element={<RoadmapPage />} />
+            {/* Old links to the separate placeholder pages */}
+            <Route path="/classifier" element={<Navigate to="/roadmap" replace />} />
+            <Route path="/connectome" element={<Navigate to="/roadmap" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

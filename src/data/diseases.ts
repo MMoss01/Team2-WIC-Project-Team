@@ -51,9 +51,9 @@ export const DISEASES: Disease[] = [
       'Best known for tremor and slowed movement, which appear once dopamine neurons in the substantia nigra are lost. Lewy pathology is thought to start lower, in the medulla and olfactory bulb.',
     symptoms: ['Loss of smell and sleep changes (often years earlier)', 'Resting tremor', 'Slowed movement and rigidity', 'Cognitive change in later stages'],
     stages: [
-      { label: 'Braak 1–2', summary: 'Starts low in the brainstem and in the smell pathway.', regions: ['medulla', 'olfactory', 'pons'] },
-      { label: 'Braak 3–4', summary: 'Reaches dopamine cells, and movement symptoms appear.', regions: ['nigra', 'amygdala', 'entorhinal', 'hippocampus'] },
-      { label: 'Braak 5–6', summary: 'Spreads across the outer brain.', regions: ['temporal', 'frontal', 'parietal', 'motor'] },
+      { label: 'Braak I–II', summary: 'Starts low in the brainstem and in the smell pathway.', regions: ['medulla', 'olfactory', 'pons'] },
+      { label: 'Braak III–IV', summary: 'Reaches dopamine cells, and movement symptoms appear.', regions: ['nigra', 'amygdala', 'entorhinal', 'hippocampus'] },
+      { label: 'Braak V–VI', summary: 'Spreads across the outer brain.', regions: ['temporal', 'frontal', 'parietal', 'motor'] },
     ],
     caveat:
       'Not every patient follows this bottom-up route. The striatum is hit functionally (it loses dopamine input) but is not a main site of Lewy pathology.',
@@ -107,13 +107,16 @@ export function stageName(disease: Disease, i: number): string {
 }
 
 /**
- * How long a region has been involved at the current stage, normalized to 0..1.
- * 0 means not involved yet; 1 means involved since stage 1.
+ * How many stages a region has been involved for, as a fraction of the disease's
+ * full sequence (0..1). 0 means not involved yet. A newly involved region is always
+ * 1/stages (the peach end of the ramp); only a region involved since the first stage,
+ * viewed at the last stage, reaches 1 (rose). So the same color always means the same
+ * number of stages involved, matching the "Newly affected → Affected longest" legend.
  */
 export function burden(disease: Disease, region: RegionId, currentStage: number): number {
   const onset = onsetStage(disease, region);
   if (onset < 0 || onset > currentStage) return 0;
-  return (currentStage - onset + 1) / (currentStage + 1);
+  return (currentStage - onset + 1) / disease.stages.length;
 }
 
 /** Soft peach (newly involved) deepening to rose (involved longest). */
